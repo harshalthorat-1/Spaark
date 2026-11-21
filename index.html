@@ -291,6 +291,14 @@ document.querySelectorAll('.card video').forEach(v=>vo.observe(v));
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',e=>{if(!e.target.closest('.snd'))c.classList.toggle('open')}));
 document.querySelectorAll('.snd').forEach(b=>b.addEventListener('click',()=>{const v=b.parentNode.querySelector('video');v.muted=!v.muted;b.textContent=v.muted?'Muted':'Sound on'}));
 document.getElementById('lead').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);const L=[['Name','name'],['Email','email'],['Phone','phone'],['Brand','brand'],['Service','service'],['Videos/month','volume'],['Project','msg']];const b=L.map(([k,n])=>k+': '+(d.get(n)||'-')).join('\n');const a=document.createElement('a');a.href='https://wa.me/918767505476?text='+encodeURIComponent('New project enquiry from SPAARK website\n\n'+b);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();document.getElementById('fs').textContent='Opening WhatsApp…'});
+  // Web 3 Forms
+  <form action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="adc5ad48-3cdd-4ba9-8a47-e26a2b6a7fe3">
+  <input type="text" name="name" required>
+  <input type="email" name="email" required>
+  <textarea name="message" required></textarea>
+  <button type="submit">Submit</button>
+</form>
 </script>
 </body>
 </html>
